@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator - React JS</title>
+
+    <!-- ✅ Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- ✅ React and Babel CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      body {
+        background-color: #f5f7fa;
+        font-family: "Poppins", sans-serif;
+      }
+      .card {
+        max-width: 400px;
+        margin: auto;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        font-weight: 600;
+      }
+      .text-primary {
+        color: #0d6efd !important;
+      }
+      .text-success {
+        color: #198754 !important;
+      }
+      .text-warning {
+        color: #ffc107 !important;
+      }
+      .text-danger {
+        color: #dc3545 !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      function BMICalculator() {
+        const [height, setHeight] = useState("");
+        const [weight, setWeight] = useState("");
+        const [bmi, setBmi] = useState(null);
+        const [status, setStatus] = useState("");
+
+        const calculateBMI = () => {
+          if (!height || !weight || height <= 0 || weight <= 0) {
+            alert("Please enter valid height and weight values!");
+            return;
+          }
+
+          const heightInMeters = height / 100;
+          const bmiValue = (weight / (heightInMeters * heightInMeters)).toFixed(2);
+          setBmi(bmiValue);
+
+          if (bmiValue < 18.5) setStatus("Underweight");
+          else if (bmiValue >= 18.5 && bmiValue <= 24.9) setStatus("Normal weight");
+          else if (bmiValue >= 25 && bmiValue <= 29.9) setStatus("Overweight");
+          else setStatus("Obese");
+        };
+
+        const getColor = () => {
+          if (status === "Underweight") return "text-primary";
+          if (status === "Normal weight") return "text-success";
+          if (status === "Overweight") return "text-warning";
+          if (status === "Obese") return "text-danger";
+          return "";
+        };
+
+        return (
+          <div className="container text-center mt-5">
+            <h2 className="mb-4">BMI Calculator</h2>
+            <div className="card p-4">
+              <div className="mb-3">
+                <label className="form-label">Height (in cm):</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  value={height}
+                  onChange={(e) => setHeight(e.target.value)}
+                  placeholder="Enter your height"
+                />
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label">Weight (in kg):</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  value={weight}
+                  onChange={(e) => setWeight(e.target.value)}
+                  placeholder="Enter your weight"
+                />
+              </div>
+
+              <button className="btn btn-primary" onClick={calculateBMI}>
+                Calculate BMI
+              </button>
+
+              {bmi && (
+                <div className="mt-4">
+                  <h5>
+                    Your BMI: <span className="fw-bold">{bmi}</span>
+                  </h5>
+                  <h5 className={getColor()}>Status: {status}</h5>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<BMICalculator />);
+    </script>
+  </body>
+</html>
